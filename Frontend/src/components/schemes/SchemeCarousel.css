@@ -1,0 +1,103 @@
+/* The carousel's message row spans the full thread width (see .msg-row.is-wide).
+   --inset lines the first card up with the chat column's left edge;
+   the percentage resolves against that full width in each child's padding. */
+.carousel {
+  --inset: max(var(--s5), calc((100% - var(--column)) / 2));
+}
+
+.carousel-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding-inline: var(--inset);
+  margin-bottom: var(--s4);
+}
+
+.carousel-head h2 {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  font-stretch: var(--wide);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.carousel-head p {
+  margin-top: var(--s1);
+  color: var(--muted);
+}
+
+.carousel-nav {
+  display: flex;
+  gap: var(--s2);
+  flex: none;
+}
+
+.nav-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--rule);
+  border-radius: 50%;
+  background: var(--sheet);
+  color: var(--neel);
+}
+
+.nav-btn:hover:not(:disabled) {
+  border-color: var(--neel);
+}
+
+.nav-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.nav-btn:focus-visible {
+  border-radius: 50%;
+}
+
+.carousel-track {
+  display: flex;
+  gap: var(--s4);
+  overflow-x: auto;
+  padding: 18px var(--inset) 28px;
+  scroll-padding-inline: var(--inset);
+  scroll-snap-type: x mandatory;
+  /* swiping past the last card doesn't trigger the browser's back gesture */
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+
+.carousel-track:focus-visible {
+  border-radius: 0;
+  box-shadow: inset 0 0 0 2px var(--neel), inset 0 0 0 5px var(--haldi);
+}
+
+.carousel-item {
+  display: flex;
+}
+
+.carousel-note {
+  padding-inline: var(--inset);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.carousel-empty {
+  padding: var(--s4) var(--s5);
+  border: 1.5px dashed var(--rule);
+  border-radius: var(--r-sheet);
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .carousel {
+    --inset: 16px;
+  }
+
+  .carousel-nav {
+    display: none;
+  }
+}

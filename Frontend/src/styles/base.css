@@ -1,0 +1,201 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  /* stop iOS enlarging text when the phone turns to landscape */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--text-md);
+  line-height: 1.55;
+  color: var(--neel);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--stamp);
+  text-underline-offset: 0.18em;
+}
+
+/* Focus: a neel ring for light surfaces plus a haldi halo that also shows on the dark sidebar */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--neel), 0 0 0 5px var(--haldi);
+  border-radius: 6px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- shared controls ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: 44px;
+  padding: 0 var(--s4);
+  border: 1.5px solid transparent;
+  border-radius: var(--r-control);
+  font-weight: 600;
+  font-size: var(--text-md);
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.btn-primary {
+  background: var(--neel);
+  color: var(--on-neel);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--neel-hover);
+}
+
+.btn-quiet {
+  background: transparent;
+  border-color: var(--rule);
+  color: var(--neel);
+}
+
+.btn-quiet:hover:not(:disabled) {
+  border-color: var(--neel);
+}
+
+.btn-link {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--stamp);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 0 var(--s3);
+  font-size: var(--text-sm);
+}
+
+.field {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--s3) var(--s4);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--r-input);
+  background: var(--sheet);
+  font-size: var(--text-md); /* 16px or more, so iOS doesn't zoom in on focus */
+  transition: border-color 120ms ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* iOS draws date fields as a centred native button that ignores width and collapses when empty */
+.field[type="date"] {
+  display: block;
+  min-width: 0;
+}
+
+.field::-webkit-date-and-time-value {
+  min-height: 1.5em;
+  text-align: left;
+}
+
+.field:hover {
+  border-color: #b9bfcc;
+}
+
+.field:focus-visible {
+  border-color: var(--neel);
+  border-radius: var(--r-input);
+}
+
+.field[aria-invalid="true"] {
+  border-color: var(--sindoor);
+}
+
+.field-error {
+  margin-top: var(--s2);
+  color: var(--sindoor);
+  font-size: var(--text-sm);
+}
+
+/* touch screens: bring small controls up to a 44px target */
+@media (pointer: coarse) {
+  .btn-sm {
+    min-height: 44px;
+  }
+
+  /* text links keep their look; an invisible pad makes them easier to hit */
+  .btn-link {
+    position: relative;
+  }
+
+  .btn-link::after {
+    content: "";
+    position: absolute;
+    inset: -8px -4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

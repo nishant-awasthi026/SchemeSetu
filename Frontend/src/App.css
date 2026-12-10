@@ -1,0 +1,93 @@
+.app {
+  display: flex;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.app-main > .chat {
+  flex: 1;
+  min-height: 0;
+}
+
+.topbar {
+  display: none;
+}
+
+.scrim {
+  display: none;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--s4);
+  z-index: 50;
+  padding: var(--s2) var(--s4);
+  border-radius: var(--r-control);
+  background: var(--neel);
+  color: var(--on-neel);
+}
+
+.skip-link:focus {
+  top: var(--s4);
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    /* the neel bar runs under the status bar and notch; its content stays clear of them */
+    padding: calc(var(--s2) + env(safe-area-inset-top)) calc(var(--s3) + env(safe-area-inset-right)) var(--s2)
+      calc(var(--s3) + env(safe-area-inset-left));
+    background: var(--neel);
+    color: var(--on-neel);
+  }
+
+  .topbar-menu {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+  }
+
+  .topbar-count {
+    margin-left: auto;
+    padding: 2px 10px;
+    border-radius: var(--r-pill);
+    background: var(--on-neel-rule);
+    font-size: var(--text-sm);
+  }
+
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(27, 37, 89, 0.45);
+  }
+}
+
+/* phones in landscape: every pixel of height goes to the conversation */
+@media (max-width: 900px) and (max-height: 520px) {
+  .topbar {
+    padding-top: calc(2px + env(safe-area-inset-top));
+    padding-bottom: 2px;
+  }
+
+  .topbar .logo-word {
+    font-size: var(--text-lg);
+  }
+}

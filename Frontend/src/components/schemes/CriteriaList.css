@@ -1,0 +1,53 @@
+.criteria ul {
+  display: grid;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.criterion {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: var(--s2);
+  align-items: start;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.criterion-icon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 0;
+  border-radius: 50%;
+}
+
+.criterion-met .criterion-icon {
+  background: #e3f1e8;
+  color: var(--mehendi);
+}
+
+.criterion-unmet .criterion-icon {
+  background: #f8e3e1;
+  color: var(--sindoor);
+}
+
+.criterion-unmet {
+  color: var(--sindoor);
+}
+
+.criterion-check .criterion-icon {
+  background: var(--neel-tint);
+  color: var(--muted);
+}
+
+.criterion-check {
+  color: var(--muted);
+}
+
+.criteria-more {
+  margin-top: var(--s3);
+  font-size: var(--text-sm);
+}

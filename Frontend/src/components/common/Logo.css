@@ -1,0 +1,14 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+}
+
+.logo-word {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  font-stretch: var(--wide);
+  letter-spacing: -0.01em;
+  line-height: 1;
+}

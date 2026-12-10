@@ -1,0 +1,110 @@
+.wizard {
+  display: grid;
+  gap: var(--s3);
+}
+
+.wizard-form {
+  display: grid;
+  gap: var(--s3);
+}
+
+.wizard-row {
+  display: flex;
+  gap: var(--s2);
+}
+
+.wizard-row > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.wizard-next {
+  min-height: 48px;
+  flex: none;
+}
+
+.wizard-skip {
+  justify-self: start;
+  font-size: var(--text-sm);
+}
+
+.wizard-preview {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.wizard-empty {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.wizard-escape {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.wizard-escape .btn-link {
+  font-size: inherit;
+}
+
+.field-prefix {
+  position: relative;
+}
+
+.field-prefix > span {
+  position: absolute;
+  left: var(--s4);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.field-prefix .field {
+  padding-left: 34px;
+}
+
+/* ---------- answer chips ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.chips-scroll {
+  max-height: 168px;
+  overflow-y: auto;
+  padding: 2px;
+  scrollbar-width: thin;
+}
+
+.chip {
+  min-height: 40px;
+  padding: 0 var(--s4);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--r-pill);
+  background: var(--sheet);
+  font-size: var(--text-md);
+  font-weight: 500;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.chip:hover {
+  border-color: var(--neel);
+}
+
+.chip:focus-visible {
+  border-radius: var(--r-pill);
+}
+
+.chip.is-current {
+  border-color: var(--neel);
+  background: var(--neel-tint);
+}
+
+/* phones in landscape: a shorter state list so the question above stays in view */
+@media (max-height: 520px) {
+  .chips-scroll {
+    max-height: 96px;
+  }
+}

@@ -1,0 +1,60 @@
+.seal {
+  flex: none;
+  transform: rotate(var(--rot));
+  mix-blend-mode: multiply; /* ink sits in the paper rather than on top of it */
+}
+
+.seal-violet {
+  color: var(--stamp);
+}
+
+.seal-red {
+  color: var(--sindoor);
+}
+
+.seal svg {
+  display: block;
+  overflow: visible;
+}
+
+.seal-number {
+  font-family: var(--font);
+  font-size: 35px;
+  font-weight: 800;
+  font-stretch: var(--narrow);
+  letter-spacing: -0.02em;
+}
+
+.seal-percent {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.seal-word {
+  font-family: var(--font);
+  font-size: 13.5px;
+  font-weight: 700;
+  font-stretch: var(--wide);
+  letter-spacing: 0.02em;
+}
+
+/* the one orchestrated moment: each stamp is pressed onto its card in turn */
+.seal-animate {
+  animation: stamp-press 420ms var(--ease-out) both;
+  animation-delay: var(--delay);
+}
+
+@keyframes stamp-press {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--rot)) scale(1.7);
+  }
+  55% {
+    opacity: 1;
+    transform: rotate(var(--rot)) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(var(--rot)) scale(1);
+  }
+}

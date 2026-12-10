@@ -1,0 +1,60 @@
+/* SchemeSetu design tokens.
+   Palette from Indian government paperwork: ledger paper, neel (indigo) ink,
+   violet stamp-pad ink, with haldi, mehendi and sindoor as signal colours. */
+:root {
+  /* colour */
+  --paper: #f2f4f3;        /* page background — cool ledger paper */
+  --sheet: #ffffff;        /* cards, inputs */
+  --neel: #1b2559;         /* primary ink: text, sidebar, user messages */
+  --neel-hover: #27336f;
+  --neel-tint: #e4e7f3;
+  --stamp: #5b3cc4;        /* rubber-stamp violet: eligibility seals, links */
+  --stamp-tint: #ece8fa;
+  --haldi: #f4b400;        /* turmeric: focus halo and active markers only */
+  --mehendi: #2e7d4f;      /* met */
+  --sindoor: #b3261e;      /* not met / unlikely */
+  --muted: #5d6478;        /* secondary text */
+  --rule: #d6dae2;         /* hairlines, dashed perforations */
+
+  --on-neel: #eef0f8;
+  --on-neel-muted: #a8b0d4;
+  --on-neel-rule: rgba(238, 240, 248, 0.14);
+
+  /* type — Anek (Ek Type), variable weight and width */
+  --font: "Anek Latin", "Anek Devanagari", "Segoe UI", system-ui, sans-serif;
+  --text-xs: 0.75rem;   /* 12 */
+  --text-sm: 0.875rem;  /* 14 */
+  --text-md: 1rem;      /* 16 */
+  --text-lg: 1.125rem;  /* 18 */
+  --text-xl: 1.3125rem; /* 21 */
+  --text-2xl: 1.5rem;   /* 24 */
+  --text-3xl: 2.25rem;  /* 36 */
+  --text-4xl: 3rem;     /* 48 */
+  --wide: 122%;         /* expanded width for display type */
+  --narrow: 78%;        /* condensed width for stamp numerals */
+
+  /* space (4px grid) */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+
+  /* shape: radius follows hierarchy — small controls round off less than sheets */
+  --r-control: 10px;
+  --r-input: 12px;
+  --r-bubble: 18px;
+  --r-sheet: 16px;
+  --r-pill: 999px;
+
+  /* elevation tinted with neel instead of grey */
+  --lift: 0 1px 0 rgba(27, 37, 89, 0.06), 0 16px 32px -20px rgba(27, 37, 89, 0.4);
+
+  --column: 46rem;  /* chat column, ~75 characters per line */
+  --sidebar: 300px;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
