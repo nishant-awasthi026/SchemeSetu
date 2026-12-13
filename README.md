@@ -35,8 +35,8 @@ SchemeSetu helps people in India find the government schemes meant for them. Ans
       <video src="demo/schemesetu-bscc-demo.webm" poster="docs/readme/bscc-demo-poster.webp" controls muted playsinline preload="metadata" width="100%">
         <a href="demo/schemesetu-bscc-demo.webm"><img src="docs/readme/bscc-demo-poster.webp" alt="Walkthrough video: a student from Muzaffarpur finds the Bihar Student Credit Card among the matches, asks how to apply, and checks whether NIT Patna is covered" width="100%"></a>
       </video>
-      <p><b>Walkthrough: the Bihar Student Credit Card</b><br>Rohit, a student from Muzaffarpur, answers the questions, finds the Bihar Student Credit Card among the matches, learns how to apply, and asks whether NIT Patna is covered.</p>
-    </td>
+     
+   
   </tr>
   <tr>
     <td width="50%" valign="top">
