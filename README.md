@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <img src="demo/schemesetu-bscc-demo.webm" alt="A student from Gaya, Bihar answers SchemeSetu's ten questions, gets 20 scheme matches stamped with how likely she is to qualify, and asks how to apply for the top one; the answer streams in with steps and the official source" width="100%">
+  <img src="docs/readme/demo.webp" alt="A student from Muzaffarpur, Bihar answers SchemeSetu's ten questions, finds the Bihar Student Credit Card among 16 stamped matches, asks how to apply, then checks whether NIT Patna is covered" width="100%">
 </p>
 
 SchemeSetu helps people in India find the government schemes meant for them. Answer ten short questions, and it checks your details against central and state schemes, stamps each match with how likely you are to qualify, and marks every condition as met, not met or to confirm. Then ask about any scheme for the steps, documents and offices to apply, with the official sources linked. Without an AI key it still works: matching is rule-based and answers come from the curated catalogue.
@@ -30,14 +30,6 @@ SchemeSetu helps people in India find the government schemes meant for them. Ans
 ## Screenshots
 
 <table>
-  <tr>
-    <td colspan="2" valign="top">
-      <video src="demo/schemesetu-bscc-demo.webm" poster="docs/readme/bscc-demo-poster.webp" controls muted playsinline preload="metadata" width="100%">
-        <a href="demo/schemesetu-bscc-demo.webm"><img src="docs/readme/bscc-demo-poster.webp" alt="Walkthrough video: a student from Muzaffarpur finds the Bihar Student Credit Card among the matches, asks how to apply, and checks whether NIT Patna is covered" width="100%"></a>
-      </video>
-     
-   
-  </tr>
   <tr>
     <td width="50%" valign="top">
       <img src="docs/readme/onboarding.webp" alt="The onboarding chat asking what the user does for a living, with twelve answer chips below">
@@ -70,7 +62,7 @@ SchemeSetu helps people in India find the government schemes meant for them. Ans
   </tr>
 </table>
 
-<sub>The demos and screenshots use students made up for this README: Asha Kumari from Gaya and, in the walkthrough video, Rohit Kumar from Muzaffarpur. Their matches and answers come from SchemeSetu running on its curated catalogue with AI answers on.</sub>
+<sub>The demo uses Rohit Kumar from Muzaffarpur and the screenshots use Asha Kumari from Gaya, both students made up for this README. Their matches and answers come from SchemeSetu running on its curated catalogue with AI answers on.</sub>
 
 ## Run it
 
