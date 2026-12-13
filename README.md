@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/readme/demo.webp" alt="A student from Gaya, Bihar answers SchemeSetu's ten questions, gets 20 scheme matches stamped with how likely she is to qualify, and asks how to apply for the top one; the answer streams in with steps and the official source" width="100%">
+  <img src="demo/schemesetu-bscc-demo.webm" alt="A student from Gaya, Bihar answers SchemeSetu's ten questions, gets 20 scheme matches stamped with how likely she is to qualify, and asks how to apply for the top one; the answer streams in with steps and the official source" width="100%">
 </p>
 
 SchemeSetu helps people in India find the government schemes meant for them. Answer ten short questions, and it checks your details against central and state schemes, stamps each match with how likely you are to qualify, and marks every condition as met, not met or to confirm. Then ask about any scheme for the steps, documents and offices to apply, with the official sources linked. Without an AI key it still works: matching is rule-based and answers come from the curated catalogue.
