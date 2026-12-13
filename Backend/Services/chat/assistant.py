@@ -76,6 +76,8 @@ def _scheme_guide(request: ChatRequest, scheme: dict) -> str:
         blocks += [documents, steps]
     else:
         blocks += [f"**Who can apply:** {scheme.get('eligibility_text', '')}", steps, documents]
+        if scheme.get("notes"):
+            blocks.append("**Good to know**\n\n" + "\n".join(f"- {note}" for note in scheme["notes"]))
     blocks.append(f"Official website: {scheme.get('official_url')}")
     blocks.append("Applying is free. Never pay an agent or share your OTP or bank PIN.")
     return "\n\n".join(blocks)

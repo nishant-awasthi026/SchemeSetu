@@ -13,7 +13,7 @@ from functools import lru_cache
 from config import settings
 
 # bump when scheme_to_text() or the metadata changes, so the index rebuilds on next start
-SEED_FORMAT_VERSION = "2"
+SEED_FORMAT_VERSION = "3"
 
 
 def seed_source_id(scheme_id: str) -> str:
@@ -44,6 +44,7 @@ def scheme_to_text(scheme: dict) -> str:
     level = "Central government scheme (all of India)" if scheme["level"] == "Central" else f"State scheme of {scheme['state']}"
     steps = "\n".join(f"{i}. {step}" for i, step in enumerate(scheme.get("how_to_apply", []), start=1))
     documents = "\n".join(f"- {doc}" for doc in scheme.get("documents", []))
+    notes = "\n".join(f"- {note}" for note in scheme.get("notes", []))
     return (
         f"{display_title(scheme)}\n"
         f"Level: {level}\n"
@@ -54,7 +55,8 @@ def scheme_to_text(scheme: dict) -> str:
         f"Who can apply: {scheme.get('eligibility_text', '')}\n\n"
         f"How to apply:\n{steps}\n\n"
         f"Documents required:\n{documents}\n\n"
-        f"Official website: {scheme.get('official_url', '')}"
+        + (f"Good to know:\n{notes}\n\n" if notes else "")
+        + f"Official website: {scheme.get('official_url', '')}"
     )
 
 

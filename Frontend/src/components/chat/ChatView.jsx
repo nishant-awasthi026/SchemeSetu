@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
-import { GENERAL_SUGGESTIONS, schemeSuggestions } from "../../data/suggestions.js";
+import { GENERAL_SUGGESTIONS, schemeFollowUp, schemeSuggestions } from "../../data/suggestions.js";
 import Icon from "../common/Icon.jsx";
 import WizardInput from "../wizard/WizardInput.jsx";
 import Composer from "./Composer.jsx";
@@ -10,9 +10,10 @@ import "./Chat.css";
 
 export default function ChatView({ conversation }) {
   const { state, step, actions } = conversation;
-  const { messages, busy, activeScheme, stage } = state;
+  const { messages, busy, activeScheme, awaiting, stage } = state;
   const threadRef = useRef(null);
   const dockRef = useRef(null);
+  const composerRef = useRef(null);
   const pinnedRef = useRef(true); // should the thread stay scrolled to the latest message?
   const last = messages[messages.length - 1];
 
@@ -55,11 +56,20 @@ export default function ChatView({ conversation }) {
     if (el && last?.streaming && pinnedRef.current) el.scrollTop = el.scrollHeight;
   }, [last?.text, last?.streaming]);
 
-  const suggestions = activeScheme
-    ? schemeSuggestions(activeScheme)
-    : stage === "chat" && state.schemes.length
-      ? GENERAL_SUGGESTIONS
-      : [];
+  // while the assistant waits for a follow-up reply, the message box is the only prompt
+  const followUp = activeScheme && !awaiting ? schemeFollowUp(activeScheme) : null;
+  const suggestions = awaiting
+    ? []
+    : activeScheme
+      ? schemeSuggestions(activeScheme)
+      : stage === "chat" && state.schemes.length
+        ? GENERAL_SUGGESTIONS
+        : [];
+
+  const askFollowUp = () => {
+    actions.askFollowUp(followUp);
+    composerRef.current?.focus();
+  };
 
   return (
     <main className="chat">
@@ -104,8 +114,13 @@ export default function ChatView({ conversation }) {
                   </button>
                 </div>
               )}
-              {!busy && suggestions.length > 0 && (
+              {!busy && (followUp || suggestions.length > 0) && (
                 <div className="suggestions" role="group" aria-label="Suggested questions">
+                  {followUp && (
+                    <button type="button" className="suggestion suggestion-lead" onClick={askFollowUp}>
+                      {followUp.label}
+                    </button>
+                  )}
                   {suggestions.map((text) => (
                     <button key={text} type="button" className="suggestion" onClick={() => actions.send(text)}>
                       {text}
@@ -114,15 +129,18 @@ export default function ChatView({ conversation }) {
                 </div>
               )}
               <Composer
+                inputRef={composerRef}
                 busy={busy}
                 onSend={(text) => actions.send(text)}
                 onStop={actions.stop}
                 placeholder={
-                  activeScheme
-                    ? `Ask anything about ${activeScheme.short_name}`
-                    : stage === "review"
-                      ? "Or ask a question about any scheme"
-                      : "Ask about any government scheme"
+                  awaiting
+                    ? awaiting.placeholder
+                    : activeScheme
+                      ? `Ask anything about ${activeScheme.short_name}`
+                      : stage === "review"
+                        ? "Or ask a question about any scheme"
+                        : "Ask about any government scheme"
                 }
               />
               {stage === "chat" && !state.profile && (

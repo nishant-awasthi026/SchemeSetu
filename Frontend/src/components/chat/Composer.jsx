@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useImperativeHandle, useRef, useState } from "react";
 import Icon from "../common/Icon.jsx";
 
-/** Free-text message box. Enter sends, Shift+Enter adds a line. */
-export default function Composer({ busy, onSend, onStop, placeholder }) {
+/** Free-text message box. Enter sends, Shift+Enter adds a line. `inputRef.current.focus()` focuses it. */
+export default function Composer({ busy, onSend, onStop, placeholder, inputRef }) {
   const [text, setText] = useState("");
   const ref = useRef(null);
   const streaming = busy === "streaming";
+
+  useImperativeHandle(inputRef, () => ({ focus: () => ref.current?.focus() }), []);
 
   useEffect(() => {
     const el = ref.current;

@@ -321,6 +321,14 @@
   color: var(--stamp);
 }
 
+/* a scheme's own follow-up, offered first */
+.suggestion-lead {
+  border-color: var(--stamp);
+  background: var(--stamp-tint);
+  color: var(--stamp);
+  font-weight: 600;
+}
+
 .suggestion:focus-visible {
   border-radius: var(--r-pill);
 }

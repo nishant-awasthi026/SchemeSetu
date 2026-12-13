@@ -1203,6 +1203,13 @@
         "Bank passbook of the student and the co-applicant",
         "Passport-size photographs of the student and the co-applicant"
       ],
+      "notes": [
+        "Which colleges are covered: the college and the course must both be listed on the 7 Nishchay (MNSSBY) portal. The DRCC approves BSCC loans only for listed colleges and courses, and the loan pays the fee directly to the college.",
+        "Government colleges, universities and national institutes, inside or outside Bihar, are covered when they are recognised by the central or state government and the course has its regulator's approval (such as AICTE or NMC).",
+        "Private colleges inside Bihar need affiliation to a university and the course regulator's approval. From the 2024-25 session they also need NAAC, NBA or NIRF accreditation with at least a 'C' grade. A college with fewer than two passed-out batches, or open for less than five years, gives an affidavit instead.",
+        "Private colleges outside Bihar need affiliation and the regulator's approval, plus at least one of: a rank in the latest NIRF report, a NAAC grade of 'A' or higher, or NBA accreditation.",
+        "To check a college, look for it and your course in the institute list on the 7 Nishchay portal, or ask at your DRCC. A missing government college can be added on request from a student, the college or its department; a missing private college must apply itself."
+      ],
       "official_url": "https://www.7nishchay-yuvaupmission.bihar.gov.in"
     },
     {

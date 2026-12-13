@@ -26,6 +26,7 @@ function initialState() {
     profile: null,
     schemes: [],
     activeScheme: null,
+    awaiting: null, // { placeholder }: the assistant asked a follow-up question and waits for the reply
     messages: [ask(0, {})],
     busy: null, // "searching" | "streaming" | null  (not persisted)
   };
@@ -181,7 +182,14 @@ function reducer(state, action) {
     }
 
     case "focus-scheme":
-      return { ...state, activeScheme: action.scheme };
+      return { ...state, activeScheme: action.scheme, awaiting: null };
+
+    case "ask-follow-up":
+      return {
+        ...state,
+        awaiting: { placeholder: action.followUp.placeholder },
+        messages: [...state.messages, { id: uid(), role: "assistant", kind: "text", text: action.followUp.ask, chat: true }],
+      };
 
     case "send": {
       const user = { id: uid(), role: "user", kind: "text", text: action.text, chat: true };
@@ -201,6 +209,7 @@ function reducer(state, action) {
       return {
         ...state,
         busy: "streaming",
+        awaiting: null,
         activeScheme: action.scheme ?? state.activeScheme,
         messages: [...state.messages, user, answer],
       };
@@ -252,6 +261,7 @@ export function useConversation({ onProfileSaved } = {}) {
     [],
   );
   const focusScheme = useCallback((scheme) => dispatch({ type: "focus-scheme", scheme }), []);
+  const askFollowUp = useCallback((followUp) => dispatch({ type: "ask-follow-up", followUp }), []);
   const dismiss = useCallback((id) => dispatch({ type: "dismiss", id }), []);
 
   const search = useCallback(async () => {
@@ -332,6 +342,7 @@ export function useConversation({ onProfileSaved } = {}) {
       send,
       askAboutScheme,
       focusScheme,
+      askFollowUp,
       startFreeChat,
       resumeOnboarding,
       editDetails,
@@ -339,7 +350,7 @@ export function useConversation({ onProfileSaved } = {}) {
       stop,
       reset,
     }),
-    [answer, editField, loadProfile, search, send, askAboutScheme, focusScheme, startFreeChat, resumeOnboarding, editDetails, dismiss, stop, reset],
+    [answer, editField, loadProfile, search, send, askAboutScheme, focusScheme, askFollowUp, startFreeChat, resumeOnboarding, editDetails, dismiss, stop, reset],
   );
 
   return {
